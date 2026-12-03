@@ -1,0 +1,35 @@
+{
+  "name": "ledgerflow-ai",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22.12 <25"
+  },
+  "scripts": {
+    "bootstrap": "pnpm --filter @ledgerflow/shared build && pnpm --filter @ledgerflow/api prisma:generate",
+    "dev": "pnpm bootstrap && pnpm -r --parallel --filter \"./apps/*\" dev",
+    "build": "pnpm -r build",
+    "lint": "eslint apps packages scripts playwright.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test:unit": "jest --selectProjects unit --runInBand",
+    "test:integration": "node scripts/integration.mjs",
+    "test:e2e": "playwright test",
+    "db:migrate": "pnpm --filter @ledgerflow/api db:migrate",
+    "db:seed": "pnpm --filter @ledgerflow/api db:seed",
+    "db:reset": "pnpm --filter @ledgerflow/api db:reset"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@playwright/test": "1.58.2",
+    "@types/jest": "29.5.14",
+    "eslint": "9.39.4",
+    "jest": "29.7.0",
+    "prettier": "3.8.1",
+    "ts-jest": "29.4.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.57.0"
+  }
+}
