@@ -18,6 +18,6 @@ Executed locally on December 3, 2026, with Node.js 24.22.3, pnpm 10.34.9, Docker
 | Production API package                                                    | Deployed with `pnpm --filter @ledgerflow/api --prod --legacy deploy`. Standalone package generated Prisma Client, ran migrations, started, and served the screenshot session. |
 | `PLAYWRIGHT_CHROMIUM_PATH=/usr/bin/chromium node scripts/screenshots.mjs` | Captured three screenshots from the seeded application.                                                                                                                       |
 
-The Cloud Docker daemon initially ran out of disk while unpacking the Node base image. A retry reached package installation and encountered a proxy certificate error. Compose database operation was verified. Full application container startup remains unverified in this environment.
+The Cloud Docker daemon initially ran out of disk while unpacking the Node base image. A retry reached package installation and hit the Cloud proxy trust chain. A third attempt supplied the Cloud CA as a BuildKit secret, then the daemon again ran out of disk preparing the build layer. PostgreSQL operation and the Compose configuration passed. Full application container startup remains unverified in this environment.
 
 GitHub Actions has not run on GitHub, and the system has not been tested with live OpenAI-compatible or Ollama models. The registry audit covers known dependency advisories. Independent security and accessibility assessments remain outside local verification.

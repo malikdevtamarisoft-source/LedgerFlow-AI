@@ -286,10 +286,16 @@ export class InvoicesService {
       const dueDays = Math.round(
         (source.dueDate.getTime() - source.issueDate.getTime()) / 86_400_000,
       );
+      const dueDate = dateOffset(issueDate, dueDays);
+      if (!dateSchema.safeParse(dueDate).success) {
+        throw new ConflictException(
+          "The original payment terms extend beyond the supported dates.",
+        );
+      }
       return this.createWithin(tx, actor, {
         customerId: source.customerId,
         issueDate,
-        dueDate: dateOffset(issueDate, dueDays),
+        dueDate,
         notes: source.notes,
         lines: lines.map((line) => ({
           description: line.description,

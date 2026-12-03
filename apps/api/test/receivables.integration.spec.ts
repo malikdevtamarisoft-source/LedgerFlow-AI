@@ -165,6 +165,14 @@ test("BR-SEC-001 authenticates, checks CSRF, and revokes a logged-out session", 
     .set("Cookie", token)
     .expect(200);
   expect(me.body.passwordHash).toBeUndefined();
+  const audit = await get(user, "/audit-events").expect(200);
+  expect(audit.body.items).toContainEqual(
+    expect.objectContaining({
+      action: "MEMBER_ADDED",
+      actorId: me.body.id,
+      metadata: { role: "ADMIN" },
+    }),
+  );
   await http
     .post(prefix + "/auth/logout")
     .set("Cookie", token)

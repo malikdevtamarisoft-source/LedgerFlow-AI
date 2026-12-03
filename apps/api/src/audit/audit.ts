@@ -14,7 +14,7 @@ import {
 
 export function audit(
   tx: Prisma.TransactionClient,
-  actor: Actor,
+  actor: Pick<Actor, "organizationId" | "userId">,
   action: string,
   resourceType: string,
   resourceId: string,

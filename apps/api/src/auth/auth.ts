@@ -26,6 +26,7 @@ import type { Response } from "express";
 import { z } from "zod";
 import { loginSchema, registrationSchema } from "@ledgerflow/shared";
 import { Database } from "../platform/database";
+import { audit } from "../audit/audit";
 import { configuration } from "../platform/config";
 import { BodyDoc, Input } from "../platform/http";
 import {
@@ -75,19 +76,31 @@ export class AuthService {
     )
       throw new ConflictException("An account already uses this email.");
     const passwordHash = await hashPassword(input.password);
-    const user = await this.db.user.create({
-      data: {
-        email,
-        name: input.name,
-        passwordHash,
-        memberships: {
-          create: {
-            role: "ADMIN",
-            organization: { create: { name: input.organization } },
+    const user = await this.db.$transaction(async (tx) => {
+      const organization = await tx.organization.create({
+        data: { name: input.organization },
+        select: { id: true },
+      });
+      const account = await tx.user.create({
+        data: {
+          email,
+          name: input.name,
+          passwordHash,
+          memberships: {
+            create: { role: "ADMIN", organizationId: organization.id },
           },
         },
-      },
-      select: { id: true },
+        select: { id: true },
+      });
+      await audit(
+        tx,
+        { organizationId: organization.id, userId: account.id },
+        "MEMBER_ADDED",
+        "Membership",
+        account.id,
+        { role: "ADMIN" },
+      );
+      return account;
     });
     return this.newSession(user.id);
   }

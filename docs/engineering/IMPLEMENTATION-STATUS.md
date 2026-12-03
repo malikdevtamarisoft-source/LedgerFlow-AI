@@ -18,7 +18,7 @@ Local PostgreSQL and committed migrations, demo seed, local API and web applicat
 
 ## Implemented with verification limits
 
-The OpenAI-compatible request/response boundary is exercised with a local test provider. Live OpenAI-compatible and Ollama models require operator configuration and were outside local verification. The GitHub Actions workflow is configured. Hosted execution requires a GitHub push.
+The OpenAI-compatible request/response boundary is exercised with a local test provider. Live OpenAI-compatible and Ollama models require operator configuration and were outside local verification. The GitHub Actions workflow is configured. Hosted execution requires a GitHub push. The Cloud Docker daemon could not complete the application images because it exhausted local storage. PostgreSQL in Compose and the local applications have been verified.
 
 ## Deferred
 
